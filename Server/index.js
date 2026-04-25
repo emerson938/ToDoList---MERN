@@ -1,3 +1,5 @@
+require('dotenv').config()
+
 const express = require("express")
 
 const mongoose = require("mongoose")
@@ -9,7 +11,7 @@ const app = express();
 app.use(cors())
 app.use(express.json())
 
-mongoose.connect("mongodb+srv://teste:teste@cluster0.kgptnkf.mongodb.net/?appName=Cluster0")
+mongoose.connect(process.env.MONGODB_URI || "mongodb+srv://teste:teste@cluster0.kgptnkf.mongodb.net/?appName=Cluster0")
 
 app.get('/get', (req, res) =>{
     TodoModel.find()
